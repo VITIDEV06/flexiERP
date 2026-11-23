@@ -3,19 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Iniciar sesión · Mini ERP</title>
-  <link rel="icon" type="image/svg+xml" href="{% static 'img/logo.svg' %}">
+  <title>Iniciar sesión · FlexiERP</title>
+  <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="{% static 'css/app.css' %}" rel="stylesheet">
 </head>
 <body>
 <div class="login-page d-flex align-items-center justify-content-center p-3">
-  <div class="card login-card shadow-lg">
-    <div class="card-body p-4 p-sm-5">
+  <div class="login-shell row g-0">
+  <div class="col-md-6 login-visual">
+    <img src="{% static 'img/flexierp-logo.jpg' %}" alt="FlexiERP · Tu empresa, más flexible.">
+  </div>
+  <div class="col-md-6">
+  <div class="card login-card">
+    <div class="card-body p-4 p-sm-5 d-flex flex-column justify-content-center h-100">
       <div class="text-center mb-4">
-        <img src="{% static 'img/logo.svg' %}" alt="" width="56" height="56" class="mb-3">
-        <h1 class="h4 mb-1">Mini ERP</h1>
+        <img src="{% static 'img/mascota.png' %}" alt="" class="login-mascot-sm mb-2">
+        <h1 class="h3 mb-1 fw-bold fst-italic">Flexi<span style="color:#4caf0f">ERP</span></h1>
         <p class="text-muted mb-0">Ingrese sus credenciales para continuar</p>
       </div>
 
@@ -48,6 +53,8 @@
         <button type="submit" class="btn btn-primary w-100 py-2">Iniciar sesión</button>
       </form>
     </div>
+  </div>
+  </div>
   </div>
 </div>
 </body>

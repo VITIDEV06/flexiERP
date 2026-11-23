@@ -1,12 +1,19 @@
-{% with seccion=request.resolver_match.app_name url=request.resolver_match.url_name %}
+{% load static %}{% with seccion=request.resolver_match.app_name url=request.resolver_match.url_name %}
 <aside id="sidebar" class="sidebar offcanvas-lg offcanvas-start text-white" tabindex="-1" aria-labelledby="sidebarLabel">
   <div class="offcanvas-header d-lg-none">
-    <h5 class="offcanvas-title" id="sidebarLabel">Mini ERP</h5>
+    <a class="sidebar-brand d-flex align-items-center gap-2" href="{% url 'dashboard:inicio' %}" id="sidebarLabel">
+      <img src="{% static 'img/mascota-sm.png' %}" alt="">
+      <span class="brand-text">Flexi<span>ERP</span></span>
+    </a>
     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Cerrar"></button>
   </div>
-  <div class="sidebar-brand d-none d-lg-flex align-items-center gap-2 px-4">
-    <i class="bi bi-boxes fs-4"></i><span class="fw-semibold fs-5">Mini ERP</span>
-  </div>
+  <a class="sidebar-brand d-none d-lg-flex align-items-center gap-2 px-3" href="{% url 'dashboard:inicio' %}">
+    <img src="{% static 'img/mascota-sm.png' %}" alt="">
+    <span>
+      <span class="brand-text">Flexi<span>ERP</span></span>
+      <small class="brand-tagline">Tu empresa, más flexible.</small>
+    </span>
+  </a>
   <nav class="sidebar-nav px-2 py-3">
     <a class="nav-link {% if seccion == 'dashboard' %}active{% endif %}" href="{% url 'dashboard:inicio' %}">
       <i class="bi bi-speedometer2"></i> Dashboard
@@ -48,5 +55,9 @@
     </a>
     {% endif %}
   </nav>
+  <div class="sidebar-mascot d-none d-lg-block">
+    <img src="{% static 'img/mascota.png' %}" alt="Mascota de FlexiERP">
+    <p>¡Vamos por más ventas, <strong>{{ user.first_name|default:user.username }}</strong>!</p>
+  </div>
 </aside>
 {% endwith %}

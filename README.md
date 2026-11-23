@@ -279,7 +279,7 @@ mini-ERP/
     ├── css/app.css
     ├── js/app.js              # Modal de confirmación y prevención de doble envío
     ├── js/venta_form.js       # Líneas dinámicas y vista previa de la venta
-    └── img/logo.svg           # Favicon y logo del login
+    └── img/                   # Logo FlexiERP, mascota y favicon
 ```
 
 Cada aplicación incluye su carpeta `migrations/` con la migración inicial ya generada.

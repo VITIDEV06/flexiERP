@@ -1,16 +1,17 @@
 {% extends 'base.html' %}
-{% load erp %}
+{% load erp static %}
 {% block title %}Dashboard{% endblock %}
 {% block page_title %}Dashboard{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-  <div>
-    <h2 class="h4 mb-0">Hola, {{ user.first_name|default:user.username }}</h2>
-    <small class="text-muted">{% if vista_general %}Resumen general de la empresa{% else %}Resumen de tus ventas{% endif %}</small>
+<div class="hero mb-4">
+  <div class="position-relative" style="z-index:1; max-width: 640px;">
+    <h2 class="h3 mb-1">Hola, <span>{{ user.first_name|default:user.username }}</span> 👋</h2>
+    <p class="mb-3">{% if vista_general %}Este es el resumen general de tu empresa.{% else %}Este es el resumen de tus ventas.{% endif %} Tu empresa, más flexible.</p>
+    {% if perms.ventas.add_venta %}
+    <a href="{% url 'ventas:crear' %}" class="btn btn-primary"><i class="bi bi-cart-plus me-1"></i> Nueva venta</a>
+    {% endif %}
   </div>
-  {% if perms.ventas.add_venta %}
-  <a href="{% url 'ventas:crear' %}" class="btn btn-primary"><i class="bi bi-cart-plus me-1"></i> Nueva venta</a>
-  {% endif %}
+  <img src="{% static 'img/mascota.png' %}" alt="" class="hero-mascot">
 </div>
 
 <div class="row g-3 mb-4">
