@@ -7,13 +7,19 @@ venv/
 __pycache__/
 *.py[cod]
 *.sqlite3
+*.log
 
 # Django
 /staticfiles/
 /media/
+
+# Herramientas de IA / asistentes
+.claude/
+CLAUDE.md
 
 # IDE / SO
 .vscode/
 .idea/
 Thumbs.db
 .DS_Store
+desktop.ini

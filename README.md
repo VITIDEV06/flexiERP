@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner.jpg" alt="MINI ERP Banner" width="100%">
+  <img src="docs/img/banner.png" alt="FlexiERP · Tu empresa, más flexible." width="100%">
 </p>
 
 <h1 align="center">MINI ERP</h1>
@@ -54,7 +54,7 @@
 
 ## 🚀 Presentación
 
-**MINI ERP** es una aplicación web desarrollada con **Django** y **MySQL** para gestionar las operaciones básicas de un pequeño negocio:
+**MINI ERP** (con la marca **FlexiERP** en la interfaz) es una aplicación web desarrollada con **Django** y **MySQL** para gestionar las operaciones básicas de un pequeño negocio:
 
 - control de **inventario** de productos y categorías,
 - administración de **clientes**,
@@ -244,10 +244,13 @@ flowchart TD
 
 ```
 mini-ERP/
-├── banner.jpg                 # Banner del README
 ├── manage.py
 ├── requirements.txt
+├── README.md
 ├── .env.example               # Plantilla de variables de entorno
+├── .gitignore
+├── docs/
+│   └── img/banner.png         # Imágenes de la documentación (README)
 ├── config/
 │   ├── settings.py            # Configuración principal (lee .env, MySQL)
 │   ├── settings_test.py       # Pruebas con SQLite en memoria
@@ -258,6 +261,8 @@ mini-ERP/
 │   ├── forms.py               # BootstrapFormMixin
 │   ├── mixins.py              # PermisoRequeridoMixin, FiltroOrdenMixin
 │   ├── testing.py             # Fábricas de datos para pruebas
+│   ├── management/commands/
+│   │   └── cargar_demo.py     # python manage.py cargar_demo [--reset]
 │   └── templatetags/erp.py    # Filtros moneda, decimal_js y etiquetas de orden
 ├── usuarios/                  # models, roles.py, signals.py, forms, views, urls, admin, tests
 ├── productos/                 # models, forms, views, urls, admin, tests
@@ -279,7 +284,7 @@ mini-ERP/
     ├── css/app.css
     ├── js/app.js              # Modal de confirmación y prevención de doble envío
     ├── js/venta_form.js       # Líneas dinámicas y vista previa de la venta
-    └── img/                   # Logo FlexiERP, mascota y favicon
+    └── img/                   # Imágenes de la app: logo FlexiERP, mascota y favicon
 ```
 
 Cada aplicación incluye su carpeta `migrations/` con la migración inicial ya generada.
@@ -423,13 +428,26 @@ python manage.py createsuperuser
 
 El superusuario recibe automáticamente el rol **Administrador**. El resto de usuarios se crea desde la aplicación, en **Administración → Usuarios**.
 
-**2. Iniciar el servidor de desarrollo**
+**2. (Opcional) Cargar datos de demostración**
+
+```powershell
+python manage.py cargar_demo
+```
+
+Crea categorías, 500 productos, 60 clientes y 400 ventas repartidas en el tiempo, para ver el dashboard con datos. Requiere al menos un usuario activo (el del paso 1). Los datos se generan con semilla fija, así que siempre son los mismos.
+
+| Opción | Efecto |
+|---|---|
+| `python manage.py cargar_demo` | Carga los datos solo si todavía no existen |
+| `python manage.py cargar_demo --reset` | Borra los datos demo anteriores y los vuelve a cargar |
+
+**3. Iniciar el servidor de desarrollo**
 
 ```powershell
 python manage.py runserver
 ```
 
-**3. Abrir el navegador**
+**4. Abrir el navegador**
 
 | URL | Descripción |
 |---|---|
@@ -615,7 +633,7 @@ flowchart TD
 
 ## 🖼 Capturas de pantalla
 
-> Sección pendiente: el repositorio todavía no incluye capturas. Se sugiere guardarlas en una carpeta como `docs/capturas/` y enlazarlas aquí.
+> Sección pendiente: el repositorio todavía no incluye capturas. Se sugiere guardarlas en `docs/img/capturas/` y enlazarlas aquí.
 
 | Pantalla | Captura |
 |---|---|
@@ -686,9 +704,9 @@ Propuestas a partir del estado actual del código. **Ninguna está implementada.
 
 | | |
 |---|---|
-| **Autor** | _Pendiente de definir_ |
+| **Autor** | Victor David Montes |
 | **Licencia** | _Pendiente de definir_: el repositorio todavía no incluye un archivo `LICENSE` |
 
 <p align="center">
-  <sub>MINI ERP · Django + MySQL</sub>
+  <sub>MINI ERP · FlexiERP · Django + MySQL</sub>
 </p>
