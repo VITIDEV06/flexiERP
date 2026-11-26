@@ -24,5 +24,11 @@ DATABASES = {
     }
 }
 
+# Las pruebas no ejecutan collectstatic: almacenamiento de estáticos simple.
+STORAGES = {
+    **STORAGES,  # noqa: F405
+    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+}
+
 # Hash rápido para acelerar las pruebas (nunca usar en producción).
 PASSWORD_HASHERS = ['django.contrib.auth.hashers.MD5PasswordHasher']

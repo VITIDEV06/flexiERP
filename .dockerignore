@@ -1,0 +1,22 @@
+# Lo que NO entra en la imagen Docker
+.git
+.gitignore
+.gitattributes
+.venv
+venv
+.env
+.claude
+CLAUDE.md
+__pycache__
+*.py[cod]
+*.sqlite3
+*.log
+staticfiles
+media
+docs
+README.md
+.vscode
+.idea
+Thumbs.db
+.DS_Store
+desktop.ini

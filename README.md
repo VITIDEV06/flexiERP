@@ -41,14 +41,15 @@
 10. [Configuración de MySQL](#-configuración-de-mysql)
 11. [Migraciones](#-migraciones)
 12. [Ejecución](#-ejecución)
-13. [Autenticación y permisos](#-autenticación-y-permisos)
-14. [Módulos del sistema](#-módulos-del-sistema)
-15. [Flujo de ventas](#-flujo-de-ventas)
-16. [Capturas de pantalla](#-capturas-de-pantalla)
-17. [Pruebas](#-pruebas)
-18. [Solución de problemas](#-solución-de-problemas)
-19. [Próximas mejoras](#-próximas-mejoras)
-20. [Autor y licencia](#-autor-y-licencia)
+13. [Despliegue en producción](#-despliegue-en-producción)
+14. [Autenticación y permisos](#-autenticación-y-permisos)
+15. [Módulos del sistema](#-módulos-del-sistema)
+16. [Flujo de ventas](#-flujo-de-ventas)
+17. [Capturas de pantalla](#-capturas-de-pantalla)
+18. [Pruebas](#-pruebas)
+19. [Solución de problemas](#-solución-de-problemas)
+20. [Próximas mejoras](#-próximas-mejoras)
+21. [Autor y licencia](#-autor-y-licencia)
 
 ---
 
@@ -101,6 +102,7 @@ La lógica de negocio sensible (cálculo de importes, control de stock y anulaci
 | UI | Bootstrap 5.3.3 y Bootstrap Icons 1.11.3 (CDN) | Maquetación responsive e iconografía |
 | Gráficos | Chart.js 4.4.4 (CDN) | Gráficos del dashboard |
 | Pruebas | `django.test` + SQLite en memoria | Suite de pruebas sin dependencia de MySQL |
+| Producción | Gunicorn 27, WhiteNoise 6.12, Docker | Servidor WSGI, archivos estáticos y despliegue (p. ej. en Dokploy) |
 
 > Las dependencias de Python están fijadas en [`requirements.txt`](requirements.txt).
 
@@ -249,6 +251,11 @@ mini-ERP/
 ├── README.md
 ├── .env.example               # Plantilla de variables de entorno
 ├── .gitignore
+├── .gitattributes             # Fuerza fin de línea LF en scripts de shell
+├── Dockerfile                 # Imagen de producción (Gunicorn + WhiteNoise)
+├── .dockerignore
+├── docker/
+│   └── entrypoint.sh          # Arranque: migraciones + Gunicorn
 ├── docs/
 │   └── img/banner.png         # Imágenes de la documentación (README)
 ├── config/
@@ -341,6 +348,7 @@ Completa los valores como se explica en [Variables de entorno](#-variables-de-en
 | `SECRET_KEY` | Sí | — | Clave secreta de Django |
 | `DEBUG` | No | `False` | `True` solo en desarrollo |
 | `ALLOWED_HOSTS` | No | `127.0.0.1,localhost` | Hosts permitidos, separados por coma |
+| `CSRF_TRUSTED_ORIGINS` | En producción | vacío | Orígenes HTTPS permitidos para formularios, p. ej. `https://erp.midominio.com` |
 | `TIME_ZONE` | No | `America/Bogota` | Zona horaria usada en fechas y estadísticas |
 | `DB_NAME` | Sí | — | Nombre de la base de datos |
 | `DB_USER` | Sí | — | Usuario de MySQL |
@@ -454,6 +462,46 @@ python manage.py runserver
 | http://127.0.0.1:8000/ | Dashboard (redirige al login si no hay sesión) |
 | http://127.0.0.1:8000/login/ | Inicio de sesión |
 | http://127.0.0.1:8000/admin/ | Administrador de Django (en él las ventas son de solo lectura) |
+
+---
+
+## 🚢 Despliegue en producción
+
+El repositorio incluye un `Dockerfile` listo para producción, pensado para desplegarse con **[Dokploy](https://dokploy.com)** en un VPS, aunque funciona en cualquier plataforma que construya imágenes Docker.
+
+| Pieza | Qué hace |
+|---|---|
+| `Dockerfile` | Imagen en dos etapas: compila `mysqlclient` y deja una imagen final liviana, sin compiladores, que corre con un usuario sin privilegios |
+| `collectstatic` | Se ejecuta al construir la imagen; WhiteNoise sirve el CSS, JS e imágenes comprimidos y con caché larga |
+| `docker/entrypoint.sh` | Al arrancar espera a MySQL, aplica las migraciones y levanta Gunicorn en el puerto `8000` |
+
+**Pasos en Dokploy**
+
+1. Apuntar un dominio o subdominio (registro DNS **A**) a la IP del servidor.
+2. Crear un proyecto y, dentro, un servicio **MySQL** (base `mini_erp`, usuario y contraseña). Anotar su *Internal Host*.
+3. Crear una **Application** desde GitHub, rama `master`, con *Build Type* **Dockerfile**.
+4. En *Environment*, definir las variables:
+
+   ```ini
+   SECRET_KEY=una-clave-larga-y-nueva
+   DEBUG=False
+   ALLOWED_HOSTS=erp.midominio.com
+   CSRF_TRUSTED_ORIGINS=https://erp.midominio.com
+   TIME_ZONE=America/Bogota
+   DB_NAME=mini_erp
+   DB_USER=erp_user
+   DB_PASSWORD=la-contraseña-de-mysql
+   DB_HOST=internal-host-de-mysql
+   DB_PORT=3306
+   ```
+
+5. En *Domains*, añadir el dominio con *Container Port* `8000` y HTTPS con Let's Encrypt.
+6. Pulsar **Deploy**.
+7. Desde la terminal del contenedor, crear el administrador: `python manage.py createsuperuser` (y, opcionalmente, `python manage.py cargar_demo`).
+
+Variables opcionales: `WEB_CONCURRENCY` (procesos de Gunicorn, por defecto `3`).
+
+> Con `DEBUG=False` las cookies de sesión y CSRF son seguras: la aplicación **debe** servirse por HTTPS o el login no funcionará.
 
 ---
 
